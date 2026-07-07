@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="168" viewBox="0 0 320 168" role="img" aria-label="Marques &amp; Tenca Advogados">
+  <!-- Emblema: quadrado marinho (M) + quadrado vinho (T) -->
+  <rect x="88" y="6" width="72" height="72" fill="#1B3A5F"/>
+  <rect x="160" y="6" width="72" height="72" fill="#9E1B34"/>
+  <text x="124" y="59" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="700" text-anchor="middle">M</text>
+  <text x="196" y="59" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="700" text-anchor="middle">T</text>
+  <!-- Nome do escritório -->
+  <text x="160" y="112" fill="#1B3A5F" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="800" text-anchor="middle">MARQUES &amp; TENCA</text>
+  <text x="160" y="139" fill="#1B3A5F" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="500" letter-spacing="6" text-anchor="middle">ADVOGADOS</text>
+</svg>

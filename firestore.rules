@@ -1,0 +1,35 @@
+rules_version = '2';
+
+// ════════════════════════════════════════════════════════════════════════════
+//  Regras de segurança — Hub Marques & Tenca Advogados
+//  Só e-mails autorizados leem/escrevem. Mantenha esta lista em sincronia
+//  com os arrays EDITOR_EMAILS / CLIENTE_EMAILS / VISUALIZADOR_EMAILS do index.html.
+//  Publique estas regras em: Firebase Console → Firestore Database → Regras.
+// ════════════════════════════════════════════════════════════════════════════
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // E-mails com acesso ao hub (editor + cliente + design)
+    function isAuthorized() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+             'vitort2210@gmail.com'            // editor (você)
+             // , 'advogado@marquestenca.adv.br'  // cliente — adicionar após a reunião
+             // , 'designer@estudio.com'           // designer / visualizador (só leitura no app)
+           ];
+    }
+
+    // Coleções do hub
+    match /hubs/{docId}          { allow read, write: if isAuthorized(); }
+    match /planejamentos/{docId} { allow read, write: if isAuthorized(); }
+    match /copies/{docId}        { allow read, write: if isAuthorized(); }
+    match /design/{docId}        { allow read, write: if isAuthorized(); }
+    match /metricas/{docId}      { allow read, write: if isAuthorized(); }
+    match /metricasPosts/{docId} { allow read, write: if isAuthorized(); }
+
+    // Nega qualquer outro caminho por padrão
+    match /{document=**} { allow read, write: if false; }
+  }
+}
